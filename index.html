@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>按英语水平与学习目标一键匹配 2026 YouTube 黄金学习组合</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-subtle: #F8F9FA;
+    --text: #1B1C1D;
+    --text-secondary: #575B5F;
+    --border: #E5E7EB;
+    --line: #C4C7C5;
+    --pill-bg: #F3F4F6;
+    --pill-hover: #E5E7EB;
+    --pill-text: #374151;
+    --pill-active-bg: #1A73E8;
+    --pill-active-text: #FFFFFF;
+    --accent-link: #1A73E8;
+    --starter-bg: #E8F0FE;
+    --starter-border: #D2E3FC;
+    --starter-label: #174EA6;
+    --starter-text: #1B1C1D;
+    --active-bg: #E6F4EA;
+    --active-text: #137333;
+    --active-dot: #188038;
+    --archive-bg: #FEF7E0;
+    --archive-text: #B06000;
+    --archive-dot: #EA8600;
+    --tag-bg: #F1F3F4;
+    --tag-text: #444746;
+    --accent-badge-bg: #F3F4F6;
+    --accent-badge-text: #3C4043;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --surface: #1B1C1D;
+      --surface-subtle: #1E2022;
+      --text: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --border: #2F3336;
+      --line: #4A5050;
+      --pill-bg: #242628;
+      --pill-hover: #303336;
+      --pill-text: #E3E5E8;
+      --pill-active-bg: #1A73E8;
+      --pill-active-text: #FFFFFF;
+      --accent-link: #8AB4F8;
+      --starter-bg: rgba(26, 115, 232, 0.16);
+      --starter-border: rgba(138, 180, 248, 0.25);
+      --starter-label: #8AB4F8;
+      --starter-text: #E8EAED;
+      --active-bg: rgba(129, 201, 149, 0.16);
+      --active-text: #81C995;
+      --active-dot: #81C995;
+      --archive-bg: rgba(250, 144, 62, 0.18);
+      --archive-text: #FA903E;
+      --archive-dot: #FA903E;
+      --tag-bg: #282B2E;
+      --tag-text: #C4C7C5;
+      --accent-badge-bg: #282B2E;
+      --accent-badge-text: #D2D6DA;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141414;
+    --surface: #1B1C1D;
+    --surface-subtle: #1E2022;
+    --text: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --border: #2F3336;
+    --line: #4A5050;
+    --pill-bg: #242628;
+    --pill-hover: #303336;
+    --pill-text: #E3E5E8;
+    --pill-active-bg: #1A73E8;
+    --pill-active-text: #FFFFFF;
+    --accent-link: #8AB4F8;
+    --starter-bg: rgba(26, 115, 232, 0.16);
+    --starter-border: rgba(138, 180, 248, 0.25);
+    --starter-label: #8AB4F8;
+    --starter-text: #E8EAED;
+    --active-bg: rgba(129, 201, 149, 0.16);
+    --active-text: #81C995;
+    --active-dot: #81C995;
+    --archive-bg: rgba(250, 144, 62, 0.18);
+    --archive-text: #FA903E;
+    --archive-dot: #FA903E;
+    --tag-bg: #282B2E;
+    --tag-text: #C4C7C5;
+    --accent-badge-bg: #282B2E;
+    --accent-badge-text: #D2D6DA;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px 4px 12px;
+  }
+
+  .title {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .title b {
+    font-weight: 700;
+  }
+
+  /* Filter Panel */
+  .filter-panel {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .filter-row:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .filter-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding-top: 5px;
+    min-width: 58px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--pill-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .pill:hover {
+    background: var(--pill-hover);
+  }
+
+  .pill.active {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
+  }
+
+  .filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+  }
+
+  .result-summary {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .result-summary strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .reset-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .reset-btn:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--line);
+    background: var(--surface);
+  }
+
+  .reset-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  /* Channel List */
+  .channel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .channel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .channel-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .level-chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    letter-spacing: 0.01em;
+  }
+
+  .badges-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .accent-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-badge-bg);
+    color: var(--accent-badge-text);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .status-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-active {
+    background: var(--active-bg);
+    color: var(--active-text);
+  }
+
+  .status-active .dot {
+    background: var(--active-dot);
+  }
+
+  .status-archive {
+    background: var(--archive-bg);
+    color: var(--archive-text);
+  }
+
+  .status-archive .dot {
+    background: var(--archive-dot);
+  }
+
+  /* Starter Video Box */
+  .starter-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    background: var(--starter-bg);
+    border: 1px solid var(--starter-border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .starter-icon {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    color: var(--starter-label);
+  }
+
+  .starter-content {
+    color: var(--starter-text);
+    word-break: break-word;
+  }
+
+  .starter-label {
+    font-weight: 600;
+    color: var(--starter-label);
+    margin-right: 4px;
+  }
+
+  /* Bottom Strength & Goals */
+  .card-bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .core-strength {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    flex: 1 1 420px;
+    line-height: 1.5;
+  }
+
+  .goal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .goal-tag {
+    font-size: 11px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    background: var(--surface-subtle);
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .empty-state button {
+    margin-top: 10px;
+    background: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Caption & Sources */
+  .caption {
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .sources {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .sources a {
+    color: var(--accent-link);
+    text-decoration: none;
+  }
+
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 560px) {
+    .container {
+      padding: 12px 2px 10px;
+    }
+    .title {
+      font-size: 17px;
+    }
+    .filter-row {
+      flex-direction: column;
+      gap: 5px;
+    }
+    .filter-label {
+      padding-top: 0;
+    }
+    .channel-card {
+      padding: 11px 12px;
+    }
+    .core-strength {
+      flex-basis: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 class="title">按英语水平与学习目标一键匹配 <b>2026 YouTube 黄金学习组合</b></h1>
+
+  <section class="filter-panel" aria-label="频道筛选条件">
+    <div class="filter-row">
+      <div class="filter-label">英语水平</div>
+      <div class="pill-group" id="level-pills" role="group" aria-label="按英语水平筛选">
+        <button type="button" class="pill active" data-level="全部">全部</button>
+        <button type="button" class="pill" data-level="A1-A2">A1–A2 入门</button>
+        <button type="button" class="pill" data-level="B1-B2">B1–B2 进阶</button>
+        <button type="button" class="pill" data-level="C1-C2">C1–C2 高阶</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-label">学习目标</div>
+      <div class="pill-group" id="goal-pills" role="group" aria-label="按学习目标筛选">
+        <button type="button" class="pill active" data-goal="全部">全部</button>
+        <button type="button" class="pill" data-goal="语法音标">语法音标</button>
+        <button type="button" class="pill" data-goal="日常口语听力">日常口语听力</button>
+        <button type="button" class="pill" data-goal="纠音连读">纠音连读</button>
+        <button type="button" class="pill" data-goal="影视高阶">影视高阶</button>
+        <button type="button" class="pill" data-goal="职场考试">职场考试</button>
+      </div>
+    </div>
+
+    <div class="filter-footer">
+      <div class="result-summary" id="result-summary">共匹配 <strong>16</strong> / 16 个推荐频道</div>
+      <button type="button" class="reset-btn" id="reset-btn" disabled>重置筛选</button>
+    </div>
+  </section>
+
+  <main class="channel-list" id="channel-list" aria-live="polite"></main>
+
+  <p class="caption">点击上方水平或目标标签，即可筛选出最适合当前阶段的 YouTube 频道、口音体系、2026年更新状态以及建议优先打开的入门视频或播放列表。建议每个阶段只选定 1 个主攻精学频道与 1 个泛听语境频道持续跟进。</p>
+
+  <div class="sources">
+    数据来源：
+    <a href="https://www.flexilingo.com/en/blog/youtube-english-beginners-a1-a2-2026" target="_blank" rel="noopener noreferrer">FlexiLingo (2026)</a> ·
+    <a href="https://www.ohla.com/blog/top-9-youtube-channels-for-english-learners-in-2026/" target="_blank" rel="noopener noreferrer">OHLA Schools</a> ·
+    <a href="https://learn.kotoenglish.com/blog/best-youtube-channels-to-learn-english/" target="_blank" rel="noopener noreferrer">Koto English</a> ·
+    <a href="https://learningcoach.net/learning-coach-articles/best-youtube-channels-learn-english" target="_blank" rel="noopener noreferrer">Learning Coach</a> ·
+    <a href="https://streamforge.com/top-creators/language-learning-youtubers" target="_blank" rel="noopener noreferrer">Streamforge</a> ·
+    <a href="https://vidiq.com/youtube-stats/channel/@ieltsadvantage/" target="_blank" rel="noopener noreferrer">vidIQ</a> ·
+    <a href="https://www.nexlev.io/youtube-stats/@learnenglishwithtvseries" target="_blank" rel="noopener noreferrer">Nexlev</a> ·
+    <a href="https://videos.feedspot.com/english_learning_youtube_channels/" target="_blank" rel="noopener noreferrer">Feedspot</a> ·
+    <a href="https://rachelsenglish.com/improve-sound-like-native-speaker/" target="_blank" rel="noopener noreferrer">Rachel's English</a> ·
+    <a href="https://surelive.top/channels/" target="_blank" rel="noopener noreferrer">SureLive</a>
+  </div>
+</div>
+
+<script>
+  // Theme synchronization with host page
+  window.addEventListener('message', function(event) {
+    if (event.data && (event.data.theme === 'light' || event.data.theme === 'dark')) {
+      document.documentElement.setAttribute('data-theme', event.data.theme);
+    }
+  });
+
+  const CHANNELS = [
+    {
+      channel: 'BBC Learning English',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['语法音标', '日常口语听力'],
+      accent: '英式英语',
+      status_2026: '活跃更新',
+      starter_video: 'English in a Minute（A1 60秒精讲）/ 6 Minute English（A2–B2 每日精听）',
+      core_strength: '1100万订阅权威英音频道，每周稳定更新短平快的语法、新闻词汇与真实对话，最适合养成每日精听习惯。'
+    },
+    {
+      channel: 'VOA Learning English',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['日常口语听力', '语法音标'],
+      accent: '慢速美式英语',
+      status_2026: '仅作历史库',
+      starter_video: "Let's Learn English – Level 1 (Lesson 1: Welcome!) / Words and Their Stories",
+      core_strength: '52集情景剧入门课与慢速新闻语速平缓清晰，适合新手建立听力信心；2025年4月起停更，往期免费课仍可系统回看。'
+    },
+    {
+      channel: '英语兔 (English Rabbit)',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['语法音标'],
+      accent: '中文讲解 + 标准示范',
+      status_2026: '活跃更新',
+      starter_video: '《一个视频说清整个英语语法体系(重塑你的语法认知框架)》',
+      core_strength: '面向中文母语者的体系化语法频道，擅长用清晰逻辑框架一次串联零散语法概念，快速夯实底层规则。'
+    },
+    {
+      channel: '哥倫布 Columbus',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['语法音标', '纠音连读'],
+      accent: '美式英语 / 中文讲解',
+      status_2026: '活跃更新',
+      starter_video: '《音標懶人包！6分鐘教你如何讀KK音標 / 國際音標！》',
+      core_strength: '88.7万订阅人气双语教学频道，轻松拆解 KK 音标、国际音标、美式发音要领与年度地道流行表达。'
+    },
+    {
+      channel: 'Learn English with Bob the Canadian',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['日常口语听力'],
+      accent: '加拿大英语',
+      status_2026: '活跃更新',
+      starter_video: '农场与小镇实景日常词汇系列（配屏幕同步词汇字幕）',
+      core_strength: '在真实农场与生活场景中娓娓道来，语速清晰温和且屏幕同步展示核心词，帮助初阶学习者自然积累生活词汇。'
+    },
+    {
+      channel: 'Speak English with Vanessa',
+      levels: ['A1-A2', 'B1-B2'],
+      goals: ['日常口语听力', '纠音连读'],
+      accent: '美式英语',
+      status_2026: '活跃更新',
+      starter_video: 'Daily Life English 系列 / Listen & Repeat 跟读与缩读（gonna/wanna）',
+      core_strength: '780万订阅美式口语大号，每周五更新，主打生活场景对话、听读跟练与自然连读缩读，助你流畅开口。'
+    },
+    {
+      channel: 'English with Lucy',
+      levels: ['A1-A2', 'B1-B2', 'C1-C2'],
+      goals: ['语法音标', '日常口语听力', '纠音连读'],
+      accent: '现代英式英语',
+      status_2026: '活跃更新',
+      starter_video: 'Modern British Pronunciation / Grammar Explanation 系列（入门可搜早期语法课）',
+      core_strength: '1430万订阅英音标杆频道，近年主攻 B1–C2 高阶表达、习语与英语直觉思维训练，早期视频亦覆盖基础语法。'
+    },
+    {
+      channel: "Rachel's English",
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['纠音连读'],
+      accent: '美式英语',
+      status_2026: '活跃更新',
+      starter_video: 'Sounds: How-To 口腔示范列表 / Words that Reduce & Ben Franklin 精听模仿法',
+      core_strength: '650万订阅美式纠音权威，每周更新，细致拆解发声口型、重音节奏与弱读连读，配合 Ben Franklin 练习法告别中式腔。'
+    },
+    {
+      channel: "Accent's Way English with Hadar",
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['纠音连读', '日常口语听力'],
+      accent: '美式英语',
+      status_2026: '活跃更新',
+      starter_video: '30 Daily Phrases to Practice Your Connected Speech / 易混元音对比训练',
+      core_strength: '153万订阅高频更新教练，专攻日常连读缩读、易混元音（如 sheep-ship）辨析，并结合美剧片段开展影子跟读。'
+    },
+    {
+      channel: 'Pronunciation with Emma',
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['纠音连读', '语法音标'],
+      accent: '英式英语 (RP / Modern RP)',
+      status_2026: '活跃更新',
+      starter_video: 'Learn a British Accent (RP | Modern RP) / Master ALL English Tenses',
+      core_strength: '113万订阅英音专项频道，清晰拆解传统 RP 与现代英音发音差异、音标拼读规则以及地道英式流利连读。'
+    },
+    {
+      channel: 'Dr Geoff Lindsey',
+      levels: ['C1-C2'],
+      goals: ['纠音连读'],
+      accent: '现代英式语音学',
+      status_2026: '活跃更新',
+      starter_video: 'Speech · Pronunciation · Accents 播放列表 / Vowels & Weak Forms 专栏',
+      core_strength: '34.2万订阅语音学博士频道，科学剖析当代英美口音演变、元音弱读与名人真实演讲语音，适合高阶者精雕发音。'
+    },
+    {
+      channel: 'Learn English with TV Series',
+      levels: ['A1-A2', 'B1-B2', 'C1-C2'],
+      goals: ['影视高阶', '日常口语听力'],
+      accent: '多元母语口音',
+      status_2026: '活跃更新',
+      starter_video: '《老友记》《摩登家庭》与《公主日记》等热门影视片段精讲系列',
+      core_strength: '1230万订阅影视学英语顶流，逐句暂停解析美剧、电影与访谈中的真实快语速、俚语及文化梗，轻松跨越听懂原生剧门槛。'
+    },
+    {
+      channel: 'TED-Ed / Kurzgesagt / Vox',
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['影视高阶'],
+      accent: '多元原生母语',
+      status_2026: '活跃更新',
+      starter_video: 'TED-Ed 5分钟动画科普 / Kurzgesagt 科学议论文解说 / Vox 视觉纪实新闻',
+      core_strength: '非教学类头部原生母语内容矩阵，集精炼科普、严谨论述结构与深度新闻叙事于一体，全面锤炼高阶听力与思辨表达。'
+    },
+    {
+      channel: 'Derek Callan - English for Professionals',
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['职场考试'],
+      accent: '国际商务英语',
+      status_2026: '活跃更新',
+      starter_video: 'Speak Up in English Meetings / Must-Have Conference Call Phrases',
+      core_strength: '26万订阅职场英语专家，聚焦外企英文会议发言、电话会议高频套话、客户沟通与专业商务表达，即学即用。'
+    },
+    {
+      channel: 'IELTS Advantage',
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['职场考试'],
+      accent: '英式 / 国际学术',
+      status_2026: '活跃更新',
+      starter_video: 'The ONLY IELTS Writing Task 2 Strategy You Need in 2027',
+      core_strength: '519万订阅雅思备考头号频道，高频更新大作文逻辑拆解、口语高分范例与评分标准剖析，直击提分痛点。'
+    },
+    {
+      channel: 'TST Prep TOEFL',
+      levels: ['B1-B2', 'C1-C2'],
+      goals: ['职场考试'],
+      accent: '美式学术英语',
+      status_2026: '活跃更新',
+      starter_video: 'TOEFL Reading 2026: Tips for the NEW Test / 2026 新托福写作与跟读指南',
+      core_strength: '62.8万订阅托福专项频道，紧跟 2026 年新版 TOEFL iBT 改革，系统讲解阅读、听读跟练及三大新版写作题型策略。'
+    }
+  ];
+
+  const state = {
+    level: '全部',
+    goal: '全部'
+  };
+
+  const levelPillsEl = document.getElementById('level-pills');
+  const goalPillsEl = document.getElementById('goal-pills');
+  const listEl = document.getElementById('channel-list');
+  const summaryEl = document.getElementById('result-summary');
+  const resetBtn = document.getElementById('reset-btn');
+
+  const PLAY_ICON_SVG = '<svg class="starter-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>';
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"');
+  }
+
+  function render() {
+    const filtered = CHANNELS.filter(item => {
+      const matchLevel = state.level === '全部' || item.levels.includes(state.level);
+      const matchGoal = state.goal === '全部' || item.goals.includes(state.goal);
+      return matchLevel && matchGoal;
+    });
+
+    const isFiltered = state.level !== '全部' || state.goal !== '全部';
+    resetBtn.disabled = !isFiltered;
+
+    if (isFiltered) {
+      const parts = [];
+      if (state.level !== '全部') parts.push(state.level.replace('-', '–'));
+      if (state.goal !== '全部') parts.push(state.goal);
+      summaryEl.innerHTML = '筛选条件（' + escapeHtml(parts.join(' · ')) + '）：匹配 <strong>' + filtered.length + '</strong> / ' + CHANNELS.length + ' 个频道';
+    } else {
+      summaryEl.innerHTML = '当前展示全部 <strong>' + filtered.length + '</strong> 个精选验证频道';
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML =
+        '<div class="empty-state">' +
+          '<div>当前水平与目标组合暂无直接匹配频道。建议先完成基础听说积累，或放宽筛选条件查看相邻阶段推荐。</div>' +
+          '<button type="button" id="empty-reset-btn">重置筛选条件</button>' +
+        '</div>';
+      const emptyBtn = document.getElementById('empty-reset-btn');
+      if (emptyBtn) emptyBtn.addEventListener('click', resetFilters);
+      return;
+    }
+
+    const html = filtered.map(item => {
+      const isArchive = item.status_2026 === '仅作历史库';
+      const statusClass = isArchive ? 'status-archive' : 'status-active';
+      const statusLabel = isArchive ? '2026 仅作历史库' : '2026 活跃更新';
+
+      const levelChips = item.levels
+        .map(lv => '<span class="level-chip">' + escapeHtml(lv.replace('-', '–')) + '</span>')
+        .join('');
+
+      const goalTags = item.goals
+        .map(g => '<span class="goal-tag">' + escapeHtml(g) + '</span>')
+        .join('');
+
+      return (
+        '<article class="channel-card">' +
+          '<div class="card-top">' +
+            '<div class="card-title-wrap">' +
+              '<span class="channel-name">' + escapeHtml(item.channel) + '</span>' +
+              levelChips +
+            '</div>' +
+            '<div class="badges-wrap">' +
+              '<span class="accent-badge">' + escapeHtml(item.accent) + '</span>' +
+              '<span class="status-badge ' + statusClass + '"><span class="dot"></span>' + statusLabel + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="starter-box">' +
+            PLAY_ICON_SVG +
+            '<div class="starter-content"><span class="starter-label">入门必看：</span>' + escapeHtml(item.starter_video) + '</div>' +
+          '</div>' +
+          '<div class="card-bottom">' +
+            '<div class="core-strength">' + escapeHtml(item.core_strength) + '</div>' +
+            '<div class="goal-tags">' + goalTags + '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    listEl.innerHTML = html;
+  }
+
+  function updatePillStates(container, attr, value) {
+    const pills = container.querySelectorAll('.pill');
+    pills.forEach(p => {
+      if (p.getAttribute(attr) === value) {
+        p.classList.add('active');
+        p.setAttribute('aria-pressed', 'true');
+      } else {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      }
+    });
+  }
+
+  function resetFilters() {
+    state.level = '全部';
+    state.goal = '全部';
+    updatePillStates(levelPillsEl, 'data-level', '全部');
+    updatePillStates(goalPillsEl, 'data-goal', '全部');
+    render();
+  }
+
+  levelPillsEl.addEventListener('click', function(e) {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.level = btn.getAttribute('data-level');
+    updatePillStates(levelPillsEl, 'data-level', state.level);
+    render();
+  });
+
+  goalPillsEl.addEventListener('click', function(e) {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    state.goal = btn.getAttribute('data-goal');
+    updatePillStates(goalPillsEl, 'data-goal', state.goal);
+    render();
+  });
+
+  resetBtn.addEventListener('click', resetFilters);
+
+  // Initial render
+  updatePillStates(levelPillsEl, 'data-level', '全部');
+  updatePillStates(goalPillsEl, 'data-goal', '全部');
+  render();
+</script>
+</body>
+</html>
+<!--maui:visual_element-->
