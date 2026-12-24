@@ -776,6 +776,55 @@
     .goal-tags {
       margin-left: 0;
     }
+    .back-to-top {
+      right: 14px;
+      bottom: 18px;
+    }
+  }
+
+  /* Back to Top Button */
+  .back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    border-color: var(--accent-link);
+    color: var(--accent-link);
+    background: var(--surface-subtle);
+  }
+
+  .back-to-top:focus-visible {
+    outline: 2px solid var(--accent-link);
+    outline-offset: 2px;
+  }
+
+  .back-to-top svg {
+    width: 20px;
+    height: 20px;
   }
 </style>
 </head>
@@ -1288,6 +1337,35 @@
   updatePillStates(modePillsEl, 'data-mode', '全部');
   updatePillStates(focusPillsEl, 'data-focus', '全部');
   render();
+</script>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="回到页面顶部" title="回到顶部">
+  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+  </svg>
+</button>
+
+<script>
+  (function() {
+    var backToTopBtn = document.getElementById('back-to-top');
+    if (!backToTopBtn) return;
+
+    function toggleBackToTop() {
+      if (window.scrollY > 260) {
+        backToTopBtn.classList.add('is-visible');
+      } else {
+        backToTopBtn.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    backToTopBtn.addEventListener('click', function() {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  })();
 </script>
 </body>
 </html>
