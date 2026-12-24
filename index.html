@@ -169,7 +169,48 @@
   .container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 18px 12px 20px;
+    padding: 16px 12px 20px;
+  }
+
+  /* Top Site Nav */
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--pill-hover);
+  }
+
+  .nav-link.active {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    box-shadow: var(--pill-shadow-active);
+  }
+
+  .nav-link:focus-visible {
+    outline: 2px solid var(--accent-link);
+    outline-offset: 2px;
   }
 
   /* Hero */
@@ -673,6 +714,11 @@
 </head>
 <body>
 <div class="container">
+  <nav class="site-nav" aria-label="站点页面切换">
+    <a class="nav-link active" href="index.html" aria-current="page">YouTube 英语导航</a>
+    <a class="nav-link" href="value-investing.html">价值投资双语导航</a>
+  </nav>
+
   <header class="hero">
     <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2026 英语学习精选 · 16 大官方频道</div>
     <h1 class="title"><span class="title-nowrap">YouTube 英语</span><span class="title-accent">黄金学习导航</span></h1>
