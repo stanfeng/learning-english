@@ -836,16 +836,16 @@
   </nav>
 
   <header class="hero">
-    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2026 实测核验 · 17 个英汉双语项目</div>
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2026 实测核验 · 18 个英汉双语项目</div>
     <h1 class="title"><span class="title-nowrap">价值投资</span><span class="title-accent">英汉双语项目导航</span></h1>
-    <p class="subtitle">涵盖致股东信中英对照、橡树资本官方双语备忘录、多大师文集、AI 投研框架与双轨播客，一边学投资框架，一边精读金融英语</p>
+    <p class="subtitle">涵盖致股东信中英对照、橡树资本官方双语备忘录、多大师文集、AI 投研框架与官方音视频实录，一边学投资框架，一边精读金融英语</p>
   </header>
 
   <section class="filter-panel" aria-label="项目筛选条件">
     <div class="search-row">
       <div class="search-input-wrap">
         <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
-        <input type="search" id="search-input" class="search-input" placeholder="搜索项目名、大师（巴菲特 / 芒格 / 马克斯 / Nick Sleep）或关键词（如 DCF / 护城河 / 播客）…" aria-label="搜索项目">
+        <input type="search" id="search-input" class="search-input" placeholder="搜索项目名、大师（巴菲特 / 芒格 / 马克斯 / 李录 / Nick Sleep）或关键词（如 DCF / 护城河 / 股东大会）…" aria-label="搜索项目">
       </div>
     </div>
 
@@ -857,7 +857,7 @@
         <button type="button" class="pill" data-cat="官方备忘录与平台">官方备忘录与平台</button>
         <button type="button" class="pill" data-cat="书库与术语">书库与术语</button>
         <button type="button" class="pill" data-cat="AI 投研框架">AI 投研框架</button>
-        <button type="button" class="pill" data-cat="双语播客">双语播客</button>
+        <button type="button" class="pill" data-cat="音视频与演讲实录">音视频与演讲实录</button>
       </div>
     </div>
 
@@ -869,7 +869,7 @@
         <button type="button" class="pill" data-mode="双语切换/多译本">双语切换/多译本</button>
         <button type="button" class="pill" data-mode="英文原句+中文循证">英文原句+中文循证</button>
         <button type="button" class="pill" data-mode="双语文档与实战">双语文档与实战</button>
-        <button type="button" class="pill" data-mode="双轨听力">双轨听力</button>
+        <button type="button" class="pill" data-mode="音视频+双语实录">音视频+双语实录</button>
       </div>
     </div>
 
@@ -886,7 +886,7 @@
     </div>
 
     <div class="filter-footer">
-      <div class="result-summary" id="result-summary">当前展示全部 <strong>17</strong> 个精选双语项目</div>
+      <div class="result-summary" id="result-summary">当前展示全部 <strong>18</strong> 个精选双语项目</div>
       <button type="button" class="reset-btn" id="reset-btn" disabled>重置筛选</button>
     </div>
   </section>
@@ -897,7 +897,7 @@
     <h2 class="roadmap-title">推荐的「价值投资 + 金融英语」三步学习组合</h2>
     <ul class="roadmap-steps">
       <li><strong>1. 精读打底（文字对照）：</strong>先用 <em>tonylin231011/buffett-letters</em> 或 <em>MyCloudAI · 价值投资</em> 的中英对照模式精读巴菲特 1977–1995 年经典股东信，扎实积累商业模式、护城河与会计英语表达。</li>
-      <li><strong>2. 周期进阶（官方双语 + 听力）：</strong>每月精读 1–2 篇 <em>Oaktree Capital 霍华德·马克斯备忘录</em>（英文原稿 + 官方音频 + 官方简中 PDF 对照），日常通勤配合 <em>Deep Value Investing</em> 中英双轨播客做泛听复盘。</li>
+      <li><strong>2. 周期进阶（官方双语 + 音视频精听）：</strong>每月精读 1–2 篇 <em>Oaktree Capital 霍华德·马克斯备忘录</em>（英文原稿 + 官方音频 + 官方简中 PDF 对照），配合 <em>CNBC Warren Buffett Archive</em> 的股东大会原声与同步字幕练金融听力。</li>
       <li><strong>3. 实战演练（AI + SEC 英文财报）：</strong>用 <em>AI Berkshire</em> 或 <em>buffett-munger-evidence-skill</em> 拿一家熟悉的上市公司年报（10-K）做双语循证研究，把书本理论转化为自己的投资检查清单。</li>
     </ul>
   </section>
@@ -1151,19 +1151,34 @@
       summary: '中英双语文档的跨市场多流派投研 Skill，融合 22 维财务行情数据、180 条量化规则与 17 种机构分析方法。'
     },
     {
-      name: 'DeepValues / Deep Value Investing（深度价值投资双轨播客）',
-      primaryUrl: 'https://www.youtube.com/@TheDeepValue',
+      name: 'CNBC Warren Buffett Archive（伯克希尔股东大会官方全集视频库）',
+      primaryUrl: 'https://buffett.cnbc.com/warren-buffett-archive',
       links: [
-        { label: 'YouTube 频道', url: 'https://www.youtube.com/@TheDeepValue' },
-        { label: 'Apple Podcasts 频道', url: 'https://podcasts.apple.com/sg/channel/deepvalues/id6826606342' }
+        { label: '档案馆首页', url: 'https://buffett.cnbc.com/warren-buffett-archive' },
+        { label: '历年股东大会全集', url: 'https://buffett.cnbc.com/annual-meetings' },
+        { label: '主题切片 A-Z', url: 'https://buffett.cnbc.com/buffett-a-z' }
       ],
-      category: '双语播客',
+      category: '音视频与演讲实录',
       catClass: 'cat-media',
-      mode: '双轨听力',
-      badge: '同主题中英双轨更新',
-      focus: ['霍华德·马克斯', '多大师综合', '财报与估值'],
-      starter: '挑选一期你熟悉的企业分析（如腾讯、DocuSign）或周期理论节目，先听中文版吃透商业估值逻辑，再听同主题英文版做精听与跟读。',
-      summary: '专为长期价值投资者打造的同步中英双语播客与 YouTube 频道（覆盖 Apple Podcasts / Spotify / YouTube），并附价值投资核心书单。'
+      mode: '音视频+双语实录',
+      badge: '1994–2026 · 33 届全录',
+      focus: ['巴菲特', '芒格'],
+      starter: '从「Annual Meetings」选一届（如 2024 或 2025 年），开启视频同步英文文字稿精听问答；也可搭配 B 站/YouTube 中英双字版股东大会对照学习。',
+      summary: 'CNBC 与伯克希尔官方联合维护的永久公开档案，完整收录 1994 年至今 33 届股东大会录像、专访及按主题检索的同步英文逐字稿。'
+    },
+    {
+      name: 'Himalaya Capital Library（喜马拉雅资本 · 李录官方中英文献库）',
+      primaryUrl: 'https://himcap.com/library',
+      links: [
+        { label: '官方图书馆', url: 'https://himcap.com/library' }
+      ],
+      category: '音视频与演讲实录',
+      catClass: 'cat-media',
+      mode: '音视频+双语实录',
+      badge: '官方中英演讲与序言',
+      focus: ['芒格', '多大师综合'],
+      starter: '重点精读李录为《穷查理宝典》中文版撰写的序言（官方附英文译本）以及北大光华《价值投资》课程演讲的中英文对照实录。',
+      summary: '查理·芒格家族信托唯一外部管理人李录创立的喜马拉雅资本官方图书馆，长期沉淀价值投资中英双语演讲稿、访谈实录与权威译文。'
     }
   ];
 
